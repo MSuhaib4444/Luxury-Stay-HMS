@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build outputs
+dist/
+build/
+
+# Testing & coverage
+coverage/
+test-results/
+playwright-report/
+
+# Logs & uploads
+logs/
+uploads/
+backups/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

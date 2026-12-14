@@ -1,0 +1,18 @@
+#!/usr/bin/env sh
+
+# Block committing .env or .env.* files (except .env.example)
+staged_env_files=$(git diff --cached --name-only --diff-filter=ACM | grep -E '(^|/)\.env(\..+)?$' | grep -vE '\.env\.example$' || true)
+if [ -n "$staged_env_files" ]; then
+  echo "ERROR: Refusing to commit .env file(s):"
+  echo "$staged_env_files"
+  exit 1
+fi
+
+# Block committing MongoDB Atlas URIs with embedded credentials
+if git diff --cached -U0 | grep -E '^\+.*mongodb\+srv://[^:@/\s]+:[^@/\s]+@' >/dev/null 2>&1; then
+  echo "ERROR: Detected a mongodb+srv:// connection string with credentials in staged changes."
+  echo "Remove credentials before committing and use server/.env instead."
+  exit 1
+fi
+
+exit 0

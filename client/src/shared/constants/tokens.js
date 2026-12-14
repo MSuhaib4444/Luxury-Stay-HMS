@@ -1,0 +1,15 @@
+export const TOKEN_COLORS = {
+  ink: 'var(--color-ink)',
+  navy: 'var(--color-navy)',
+  ivory: 'var(--color-ivory)',
+  sand: 'var(--color-sand)',
+  gold: 'var(--color-gold)',
+  goldLight: 'var(--color-gold-light)',
+  slate: 'var(--color-slate)',
+  muted: 'var(--color-muted)',
+  line: 'var(--color-line)',
+  success: 'var(--color-success)',
+  warning: 'var(--color-warning)',
+  danger: 'var(--color-danger)',
+  info: 'var(--color-info)',
+};
